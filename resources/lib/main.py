@@ -26,6 +26,7 @@ PROVIDER_PLAY = {
     'play_cnn': 'resources.lib.cnn.live',
     'play_others': 'resources.lib.others.live',
     'play_radio': 'resources.lib.radio.live',
+    'play_fast': 'resources.lib.fast.live',
 }
 # Actions that only open a dialog: module and function
 DIALOG_ACTIONS = {
@@ -238,6 +239,16 @@ def _band_videos(params):
 def _play_band_video(params):
     from resources.lib.band import vod as band_vod
     band_vod.play_video(params.get('id', ''), title=params.get('title', ''))
+
+
+def _fast(params):
+    from resources.lib.fast import live as fast_live
+    menu.render_items(fast_live.get_groups(), category=kodi.lang(35473), cache_to_disc=False)
+
+
+def _fast_channels(params):
+    from resources.lib.fast import live as fast_live
+    menu.render_live(fast_live.get_live_channels(params.get('id', '')), category=params.get('title') or kodi.lang(35473))
 
 
 def _pluto(params):
@@ -511,6 +522,8 @@ ROUTES = {
     'play_sbt_vod': _play_sbt_vod,
     'band_videos': _band_videos,
     'play_band_video': _play_band_video,
+    'fast': _fast,
+    'fast_channels': _fast_channels,
     'pluto': _pluto,
     'pluto_live': _pluto_live,
     'pluto_countries': _pluto_countries,

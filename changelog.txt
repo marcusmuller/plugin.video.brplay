@@ -1,3 +1,6 @@
+3.0.36
+- Atualização do add-on
+
 3.0.34
 - Novos canais: TV Brasil, TV Brasil Internacional, TV Câmara, TVE RS, TV Meio Norte, DiaTV, ge tv, TV Pai Eterno, TV Aparecida e TV Novo Tempo
 - Novas emissoras do Piauí: SBT Piauí, SBT Picos, TV Antena 10 (Record) e Band Piauí

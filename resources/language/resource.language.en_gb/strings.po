@@ -1090,3 +1090,43 @@ msgstr ""
 msgctxt "#35472"
 msgid "Include radios in the Radio section of Kodi"
 msgstr ""
+
+msgctxt "#35473"
+msgid "Free channels (FAST)"
+msgstr ""
+
+msgctxt "#35474"
+msgid "News"
+msgstr ""
+
+msgctxt "#35475"
+msgid "Sports"
+msgstr ""
+
+msgctxt "#35476"
+msgid "Movies"
+msgstr ""
+
+msgctxt "#35477"
+msgid "Series and soap operas"
+msgstr ""
+
+msgctxt "#35478"
+msgid "Entertainment"
+msgstr ""
+
+msgctxt "#35479"
+msgid "Food and home"
+msgstr ""
+
+msgctxt "#35480"
+msgid "Kids"
+msgstr ""
+
+msgctxt "#35481"
+msgid "Music"
+msgstr ""
+
+msgctxt "#35482"
+msgid "Nature and relaxation"
+msgstr ""

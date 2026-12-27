@@ -114,6 +114,8 @@ def render_root():
         entries.append(('band_videos', 35206, 'ondemand.png'))
     if kodi.setting_bool('enable_pluto', True):
         entries.append(('pluto', 35212, 'live.png'))
+    if kodi.setting_bool('enable_fast', False):
+        entries.append(('fast', 35473, 'live.png'))
     if kodi.setting_bool('enable_hbo', False):
         entries.append(('hbo', 35283, 'ondemand.png'))
     entries += [('search_all', 32010, 'search.png'), ('open_settings', 32005, 'tools.png')]

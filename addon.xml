@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.brplay" version="3.0.34" name="BR play" provider-name="brplayer">
+<addon id="plugin.video.brplay" version="3.0.36" name="BR play" provider-name="brplayer">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="script.module.requests" version="2.25.0"/>
@@ -29,13 +29,8 @@
             <clearlogo>clearlogo.png</clearlogo>
             <banner>banner.jpg</banner>
         </assets>
-        <news>3.0.34
-- Novos canais: TV Brasil, TV Brasil Internacional, TV Câmara, TVE RS, TV Meio Norte, DiaTV, ge tv, TV Pai Eterno, TV Aparecida e TV Novo Tempo
-- Novas emissoras do Piauí: SBT Piauí, SBT Picos, TV Antena 10 (Record) e Band Piauí
-- Inclusão de 98 rádios, integradas à seção Rádio do Kodi pelo modo TV
-- Globoplay: transmissões de eventos exibidas enquanto estão no ar
-- CNN Brasil: sinal obtido somente do canal oficial no YouTube
-- YouTube: vídeos gravados ou agendados deixam de ser abertos como transmissão ao vivo
+        <news>3.0.36
+- Atualização do add-on
 
 O histórico completo está em changelog.txt.</news>
     </extension>
