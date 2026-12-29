@@ -1130,3 +1130,191 @@ msgstr "Música"
 msgctxt "#35482"
 msgid "Nature and relaxation"
 msgstr "Natureza e relaxamento"
+
+msgctxt "#35483"
+msgid "Claro tv+"
+msgstr "Claro tv+"
+
+msgctxt "#35484"
+msgid "Show only the content of the account"
+msgstr "Mostrar apenas o conteúdo da conta"
+
+msgctxt "#35485"
+msgid "{0} (not in the plan)"
+msgstr "{0} (fora do plano)"
+
+msgctxt "#35486"
+msgid "Include Claro tv+ in Kodi TV mode"
+msgstr "Incluir o Claro tv+ no modo TV do Kodi"
+
+msgctxt "#35487"
+msgid "Live channels"
+msgstr "Canais ao vivo"
+
+msgctxt "#35488"
+msgid "The account has reached its limit of simultaneous screens.\nStop the video on another device or wait a few minutes."
+msgstr "A conta atingiu o limite de telas simultâneas.\nPare a reprodução em outro dispositivo ou aguarde alguns minutos."
+
+msgctxt "#35489"
+msgid "Apple TV"
+msgstr "Apple TV"
+
+msgctxt "#35490"
+msgid "Sign in with a phone or computer (QR code)"
+msgstr "Entrar pelo celular ou computador (QR Code)"
+
+msgctxt "#35491"
+msgid "On a computer, sign in at tv.apple.com, copy the value of the media-user-token cookie and enter it below, or upload the exported cookies.txt file. The cookie gives access to the account and is stored only on the Kodi device."
+msgstr "Em um computador, entre em tv.apple.com, copie o valor do cookie media-user-token e informe-o abaixo, ou envie o arquivo cookies.txt exportado. O cookie dá acesso à conta e fica armazenado somente no dispositivo com o Kodi."
+
+msgctxt "#35492"
+msgid "media-user-token cookie"
+msgstr "Cookie media-user-token"
+
+msgctxt "#35493"
+msgid "No media-user-token cookie found in the submitted data."
+msgstr "Nenhum cookie media-user-token encontrado nos dados enviados."
+
+msgctxt "#35494"
+msgid "Cookie not accepted: invalid or expired, or the service did not respond."
+msgstr "Cookie não aceito: inválido ou expirado, ou o serviço não respondeu."
+
+msgctxt "#35495"
+msgid "HD and HDR quality (requires Widevine L1)"
+msgstr "Qualidade HD e HDR (exige Widevine L1)"
+
+msgctxt "#35496"
+msgid "Playback requires a connected account.\nConnect now?"
+msgstr "A reprodução exige uma conta conectada.\nConectar agora?"
+
+msgctxt "#35497"
+msgid "Playback license refused. On devices without Widevine L1, turn off HD quality."
+msgstr "Licença de reprodução recusada. Em dispositivos sem Widevine L1, desative a qualidade HD."
+
+msgctxt "#35498"
+msgid "Connect Apple TV account"
+msgstr "Conectar conta Apple TV"
+
+msgctxt "#35499"
+msgid "Open this address in a browser on the same network:"
+msgstr "Abra este endereço em um navegador na mesma rede:"
+
+msgctxt "#35500"
+msgid "Featured"
+msgstr "Destaques"
+
+msgctxt "#35501"
+msgid "Audio"
+msgstr "Áudio"
+
+msgctxt "#35502"
+msgid "LIVE: {0}"
+msgstr "AO VIVO: {0}"
+
+msgctxt "#35503"
+msgid "Live"
+msgstr "Ao vivo"
+
+msgctxt "#35504"
+msgid "The broadcast has not started.\n{0}"
+msgstr "A transmissão ainda não começou.\n{0}"
+
+msgctxt "#35505"
+msgid "Purchased and rented"
+msgstr "Comprados e alugados"
+
+msgctxt "#35506"
+msgid "Extra channels"
+msgstr "Canais extras"
+
+msgctxt "#35507"
+msgid "{0} (rented until {1})"
+msgstr "{0} (alugado até {1})"
+
+msgctxt "#35508"
+msgid "Playback starts the rental period: {0} hours to finish watching.\nContinue?"
+msgstr "A reprodução inicia o prazo do aluguel: {0} horas para terminar de assistir.\nContinuar?"
+
+msgctxt "#35509"
+msgid "Video format"
+msgstr "Formato de vídeo"
+
+msgctxt "#35510"
+msgid "Automatic"
+msgstr "Automático"
+
+msgctxt "#35511"
+msgid "Dolby Vision"
+msgstr "Dolby Vision"
+
+msgctxt "#35512"
+msgid "HDR10"
+msgstr "HDR10"
+
+msgctxt "#35513"
+msgid "HEVC, no HDR"
+msgstr "HEVC, sem HDR"
+
+msgctxt "#35514"
+msgid "H.264, no HDR"
+msgstr "H.264, sem HDR"
+
+msgctxt "#35515"
+msgid "Dolby Atmos"
+msgstr "Dolby Atmos"
+
+msgctxt "#35516"
+msgid "5.1"
+msgstr "5.1"
+
+msgctxt "#35517"
+msgid "Stereo"
+msgstr "Estéreo"
+
+msgctxt "#35518"
+msgid "4K and HDR require HDCP 2.2 on the HDMI connection. Playing in HD."
+msgstr "4K e HDR exigem HDCP 2.2 na conexão HDMI. Reproduzindo em HD."
+
+msgctxt "#35519"
+msgid "On the phone, without copying the cookie"
+msgstr "Pelo celular, sem copiar o cookie"
+
+msgctxt "#35520"
+msgid "Tap the button below to copy the address of the bookmark."
+msgstr "Toque no botão abaixo para copiar o endereço do favorito."
+
+msgctxt "#35521"
+msgid "Add any page to the bookmarks. Then edit this bookmark: change the name to Kodi and replace the address with the copied one."
+msgstr "Adicione qualquer página aos favoritos. Depois edite esse favorito: troque o nome para Kodi e o endereço pelo que foi copiado."
+
+msgctxt "#35522"
+msgid "In the same browser, type {0} in the address bar and sign in to the account."
+msgstr "No mesmo navegador, digite {0} na barra de endereço e entre na conta."
+
+msgctxt "#35523"
+msgid "With the website open, tap the Kodi bookmark. In Chrome, type Kodi in the address bar and select the bookmark in the list."
+msgstr "Com o site aberto, toque no favorito Kodi. No Chrome, digite Kodi na barra de endereço e selecione o favorito na lista."
+
+msgctxt "#35524"
+msgid "Copy address"
+msgstr "Copiar endereço"
+
+msgctxt "#35525"
+msgid "Copied"
+msgstr "Copiado"
+
+msgctxt "#35526"
+msgid "On a computer, drag this link to the bookmarks bar, sign in at {0} and click it:"
+msgstr "No computador, arraste este link para a barra de favoritos, entre em {0} e clique nele:"
+
+msgctxt "#35527"
+msgid "Enter the cookie manually"
+msgstr "Informar o cookie manualmente"
+
+msgctxt "#35528"
+msgid "Account not found. Open {0}, sign in and use the bookmark again."
+msgstr "Conta não encontrada. Abra {0}, entre na conta e use o favorito novamente."
+
+msgctxt "#35529"
+msgid "Send to Kodi"
+msgstr "Enviar ao Kodi"

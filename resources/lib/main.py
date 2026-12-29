@@ -27,6 +27,7 @@ PROVIDER_PLAY = {
     'play_others': 'resources.lib.others.live',
     'play_radio': 'resources.lib.radio.live',
     'play_fast': 'resources.lib.fast.live',
+    'play_claro': 'resources.lib.claro.live',
 }
 # Actions that only open a dialog: module and function
 DIALOG_ACTIONS = {
@@ -42,6 +43,9 @@ DIALOG_ACTIONS = {
     'pluto_show_all': ('resources.lib.pluto.choices', 'show_all'),
     'hbo_choose_profile': ('resources.lib.hbo.account', 'choose_profile'),
     'hbo_sign_out': ('resources.lib.hbo.account', 'sign_out'),
+    'claro_sign_out': ('resources.lib.claro.account', 'sign_out'),
+    'apple_sign_in': ('resources.lib.apple.account', 'sign_in'),
+    'apple_sign_out': ('resources.lib.apple.account', 'sign_out'),
     'noads_list': ('resources.lib.noads_list', 'choose'),
 }
 
@@ -497,6 +501,119 @@ def _hbo(params):
     menu.render_items(items, content=content, category=title, cache_to_disc=False)
 
 
+def _claro(params):
+    from resources.lib.claro import account, api
+    if not api.is_signed_in():
+        menu.render_items(
+            [{'action': 'claro_sign_in', 'label': kodi.lang(35243), 'art': {'thumb': kodi.media('tools.png')}}],
+            category=api.NAME,
+            cache_to_disc=False,
+        )
+        return
+    action, title = params['action'], params.get('title') or api.NAME
+    try:
+        if action == 'claro_live':
+            from resources.lib.claro import live as claro_live
+            items, content = claro_live.get_live_channels(), 'episodes'
+        else:
+            from resources.lib.claro import vod as claro_vod
+            if action == 'claro_watching':
+                items, content = claro_vod.get_watching(), 'videos'
+            elif action == 'claro_section':
+                items = claro_vod.get_section(params.get('id', ''), title, int(params.get('page') or 1))
+                content = 'tvshows'
+            elif action == 'claro_series':
+                season = params.get('season')
+                items = claro_vod.get_series(params.get('id', ''), title, int(season) if season else None)
+                content = 'episodes' if items and items[0].get('is_playable') else 'seasons'
+            else:
+                items, content = claro_vod.get_root(), None
+    except Exception as exc:
+        kodi.end_directory(succeeded=False)
+        account.report(exc)
+        return
+    if action == 'claro_live':
+        menu.render_live(items, category=kodi.lang(35487))
+    else:
+        menu.render_items(items, content=content, category=title, cache_to_disc=False)
+
+
+def _play_claro_vod(params):
+    from resources.lib.claro import player as claro_player
+    claro_player.play_vod(params.get('id', ''), title=params.get('title', ''))
+
+
+def _claro_sign_in(params):
+    from resources.lib.claro import account
+    if kodi.get_handle() >= 0:
+        kodi.end_directory(succeeded=False)
+    account.sign_in()
+
+
+def _apple(params):
+    from resources.lib.apple import account, api
+    if not api.is_signed_in():
+        menu.render_items(
+            [{'action': 'apple_sign_in', 'label': kodi.lang(35490), 'art': {'thumb': kodi.media('tools.png')}}],
+            category=api.NAME,
+            cache_to_disc=False,
+        )
+        return
+    from resources.lib.apple import vod as apple_vod
+    action, title, content = params['action'], params.get('title') or api.NAME, 'tvshows'
+    try:
+        if action == 'apple_watching':
+            items, content = apple_vod.get_watching(), 'videos'
+        elif action == 'apple_section':
+            items = apple_vod.get_section(params.get('id', ''), title, params.get('token', ''))
+        elif action == 'apple_series':
+            season = params.get('season')
+            items = apple_vod.get_series(params.get('id', ''), title, int(season) if season else None)
+            content = 'episodes' if items and items[0].get('is_playable') else 'seasons'
+        elif action in ('apple_sports', 'apple_team', 'apple_event'):
+            from resources.lib.apple import sports
+            content = 'videos'
+            if action == 'apple_sports':
+                items = sports.get_root()
+            elif action == 'apple_team':
+                items = sports.get_team(params.get('id', ''))
+            else:
+                items = sports.get_event(params.get('id', ''))
+        elif action in ('apple_library', 'apple_channels', 'apple_channel'):
+            from resources.lib.apple import library
+            if action == 'apple_library':
+                items, content = library.get_movies(), 'movies'
+                if not items:
+                    kodi.notify(kodi.lang(34141), heading=title)
+            elif action == 'apple_channels':
+                items, content = library.get_channels(), None
+            else:
+                items, content = library.get_channel(params.get('id', '')), None
+        elif action == 'apple_search':
+            query = params.get('q') or kodi.prompt_input(kodi.lang(32010))
+            if not query:
+                kodi.end_directory(succeeded=False)
+                return
+            items, title = apple_vod.search(query), f'{api.NAME}: {query}'
+            if not items:
+                kodi.ok_dialog(api.NAME, kodi.lang(34141))
+                kodi.end_directory(succeeded=False)
+                return
+        else:
+            from resources.lib.apple import library
+            items, content = apple_vod.get_root(library.get_folders()), None
+    except Exception as exc:
+        kodi.end_directory(succeeded=False)
+        account.report(exc)
+        return
+    menu.render_items(items, content=content, category=title, cache_to_disc=False)
+
+
+def _play_apple(params):
+    from resources.lib.apple import player as apple_player
+    apple_player.play(params.get('id', ''), params.get('kind', ''), params.get('title', ''), params.get('event', ''))
+
+
 ROUTES = {
     'root': lambda _: menu.render_root(),
     'noads_refresh': _noads_refresh,
@@ -559,6 +676,25 @@ ROUTES = {
     'hbo_collection': _hbo,
     'hbo_series': _hbo,
     'hbo_search': _hbo,
+    'claro': _claro,
+    'claro_live': _claro,
+    'claro_section': _claro,
+    'claro_watching': _claro,
+    'claro_series': _claro,
+    'play_claro_vod': _play_claro_vod,
+    'claro_sign_in': _claro_sign_in,
+    'apple': _apple,
+    'apple_watching': _apple,
+    'apple_section': _apple,
+    'apple_series': _apple,
+    'apple_search': _apple,
+    'apple_sports': _apple,
+    'apple_team': _apple,
+    'apple_event': _apple,
+    'apple_library': _apple,
+    'apple_channels': _apple,
+    'apple_channel': _apple,
+    'play_apple': _play_apple,
 }
 
 

@@ -1130,3 +1130,191 @@ msgstr ""
 msgctxt "#35482"
 msgid "Nature and relaxation"
 msgstr ""
+
+msgctxt "#35483"
+msgid "Claro tv+"
+msgstr ""
+
+msgctxt "#35484"
+msgid "Show only the content of the account"
+msgstr ""
+
+msgctxt "#35485"
+msgid "{0} (not in the plan)"
+msgstr ""
+
+msgctxt "#35486"
+msgid "Include Claro tv+ in Kodi TV mode"
+msgstr ""
+
+msgctxt "#35487"
+msgid "Live channels"
+msgstr ""
+
+msgctxt "#35488"
+msgid "The account has reached its limit of simultaneous screens.\nStop the video on another device or wait a few minutes."
+msgstr ""
+
+msgctxt "#35489"
+msgid "Apple TV"
+msgstr ""
+
+msgctxt "#35490"
+msgid "Sign in with a phone or computer (QR code)"
+msgstr ""
+
+msgctxt "#35491"
+msgid "On a computer, sign in at tv.apple.com, copy the value of the media-user-token cookie and enter it below, or upload the exported cookies.txt file. The cookie gives access to the account and is stored only on the Kodi device."
+msgstr ""
+
+msgctxt "#35492"
+msgid "media-user-token cookie"
+msgstr ""
+
+msgctxt "#35493"
+msgid "No media-user-token cookie found in the submitted data."
+msgstr ""
+
+msgctxt "#35494"
+msgid "Cookie not accepted: invalid or expired, or the service did not respond."
+msgstr ""
+
+msgctxt "#35495"
+msgid "HD and HDR quality (requires Widevine L1)"
+msgstr ""
+
+msgctxt "#35496"
+msgid "Playback requires a connected account.\nConnect now?"
+msgstr ""
+
+msgctxt "#35497"
+msgid "Playback license refused. On devices without Widevine L1, turn off HD quality."
+msgstr ""
+
+msgctxt "#35498"
+msgid "Connect Apple TV account"
+msgstr ""
+
+msgctxt "#35499"
+msgid "Open this address in a browser on the same network:"
+msgstr ""
+
+msgctxt "#35500"
+msgid "Featured"
+msgstr ""
+
+msgctxt "#35501"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#35502"
+msgid "LIVE: {0}"
+msgstr ""
+
+msgctxt "#35503"
+msgid "Live"
+msgstr ""
+
+msgctxt "#35504"
+msgid "The broadcast has not started.\n{0}"
+msgstr ""
+
+msgctxt "#35505"
+msgid "Purchased and rented"
+msgstr ""
+
+msgctxt "#35506"
+msgid "Extra channels"
+msgstr ""
+
+msgctxt "#35507"
+msgid "{0} (rented until {1})"
+msgstr ""
+
+msgctxt "#35508"
+msgid "Playback starts the rental period: {0} hours to finish watching.\nContinue?"
+msgstr ""
+
+msgctxt "#35509"
+msgid "Video format"
+msgstr ""
+
+msgctxt "#35510"
+msgid "Automatic"
+msgstr ""
+
+msgctxt "#35511"
+msgid "Dolby Vision"
+msgstr ""
+
+msgctxt "#35512"
+msgid "HDR10"
+msgstr ""
+
+msgctxt "#35513"
+msgid "HEVC, no HDR"
+msgstr ""
+
+msgctxt "#35514"
+msgid "H.264, no HDR"
+msgstr ""
+
+msgctxt "#35515"
+msgid "Dolby Atmos"
+msgstr ""
+
+msgctxt "#35516"
+msgid "5.1"
+msgstr ""
+
+msgctxt "#35517"
+msgid "Stereo"
+msgstr ""
+
+msgctxt "#35518"
+msgid "4K and HDR require HDCP 2.2 on the HDMI connection. Playing in HD."
+msgstr ""
+
+msgctxt "#35519"
+msgid "On the phone, without copying the cookie"
+msgstr ""
+
+msgctxt "#35520"
+msgid "Tap the button below to copy the address of the bookmark."
+msgstr ""
+
+msgctxt "#35521"
+msgid "Add any page to the bookmarks. Then edit this bookmark: change the name to Kodi and replace the address with the copied one."
+msgstr ""
+
+msgctxt "#35522"
+msgid "In the same browser, type {0} in the address bar and sign in to the account."
+msgstr ""
+
+msgctxt "#35523"
+msgid "With the website open, tap the Kodi bookmark. In Chrome, type Kodi in the address bar and select the bookmark in the list."
+msgstr ""
+
+msgctxt "#35524"
+msgid "Copy address"
+msgstr ""
+
+msgctxt "#35525"
+msgid "Copied"
+msgstr ""
+
+msgctxt "#35526"
+msgid "On a computer, drag this link to the bookmarks bar, sign in at {0} and click it:"
+msgstr ""
+
+msgctxt "#35527"
+msgid "Enter the cookie manually"
+msgstr ""
+
+msgctxt "#35528"
+msgid "Account not found. Open {0}, sign in and use the bookmark again."
+msgstr ""
+
+msgctxt "#35529"
+msgid "Send to Kodi"
+msgstr ""

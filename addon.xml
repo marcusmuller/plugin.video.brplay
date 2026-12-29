@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.brplay" version="3.0.36" name="BR play" provider-name="brplayer">
+<addon id="plugin.video.brplay" version="3.0.45" name="BR play" provider-name="brplayer">
     <requires>
         <import addon="xbmc.python" version="3.0.1"/>
         <import addon="script.module.requests" version="2.25.0"/>
@@ -15,8 +15,8 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Brazilian live TV and on-demand video</summary>
         <summary lang="pt_BR">TV brasileira ao vivo e vídeo sob demanda</summary>
-        <description lang="en_GB">BR play provides access to live channels and on-demand content from Globoplay, +SBT, Record, Band, TV Cultura, TV Gazeta, CNN Brasil, TV Brasil, TV Câmara, radios, Pluto TV and HBO Max. Features include station selection by region, a program guide, integration with Kodi TV mode and unified search. Subscription content requires an account with an active plan for the corresponding service.</description>
-        <description lang="pt_BR">O BR play reúne canais ao vivo e conteúdo sob demanda de Globoplay, +SBT, Record, Band, TV Cultura, TV Gazeta, CNN Brasil, TV Brasil, TV Câmara, rádios, Pluto TV e HBO Max. Oferece seleção de emissoras por região, guia de programação, integração com o modo TV do Kodi e busca unificada. O conteúdo por assinatura exige uma conta com plano ativo no serviço correspondente.</description>
+        <description lang="en_GB">BR play provides access to live channels and on-demand content from Globoplay, +SBT, Record, Band, TV Cultura, TV Gazeta, CNN Brasil, TV Brasil, TV Câmara, radios, Pluto TV, HBO Max, Claro tv+ and Apple TV. Features include station selection by region, a program guide, integration with Kodi TV mode and unified search. Subscription content requires an account with an active plan for the corresponding service.</description>
+        <description lang="pt_BR">O BR play reúne canais ao vivo e conteúdo sob demanda de Globoplay, +SBT, Record, Band, TV Cultura, TV Gazeta, CNN Brasil, TV Brasil, TV Câmara, rádios, Pluto TV, HBO Max, Claro tv+ e Apple TV. Oferece seleção de emissoras por região, guia de programação, integração com o modo TV do Kodi e busca unificada. O conteúdo por assinatura exige uma conta com plano ativo no serviço correspondente.</description>
         <disclaimer lang="en_GB">Unofficial add-on, not affiliated with or endorsed by the services it accesses. Names and logos belong to their respective owners. Availability depends on each service and on the laws of the country of use.</disclaimer>
         <disclaimer lang="pt_BR">Add-on não oficial, sem vínculo com os serviços acessados nem endosso deles. Nomes e logotipos pertencem aos respectivos titulares. A disponibilidade depende de cada serviço e da legislação do país de uso.</disclaimer>
         <language>pt</language>
@@ -29,8 +29,38 @@
             <clearlogo>clearlogo.png</clearlogo>
             <banner>banner.jpg</banner>
         </assets>
-        <news>3.0.36
-- Atualização do add-on
+        <news>3.0.45
+- Serviços por assinatura opcionais: opções de formato de vídeo e de áudio também no segundo serviço
+- Correção: HDR só é pedido quando a tela é compatível, e 4K, quando a conexão HDMI permite
+
+3.0.44
+- Serviço por assinatura opcional: entrada na conta pelo celular, sem computador
+- Correção de segurança na página de entrada pela rede local
+
+3.0.43
+- Correção: em conexões HDMI sem HDCP 2.2, a opção de 4K do serviço por assinatura opcional ficava sem vídeo e sem som; agora usa HD
+
+3.0.42
+- Serviço por assinatura opcional: Dolby Vision e Dolby Atmos
+- Novas opções de formato de vídeo e de áudio
+- Melhoria: vídeo em HEVC e 1080p com menor consumo de internet
+
+3.0.41
+- Correção no Android: filmes e séries do serviço por assinatura opcional ficavam sem som e com interrupções
+
+3.0.40
+- Serviço por assinatura opcional: esportes com agenda, transmissões ao vivo, replays e resumos
+- Filmes comprados e alugados e canais extras da conta
+- Som 5.1 e, em dispositivos compatíveis, HDR e 4K
+- Correção: ocasionalmente um título podia abrir sem som
+
+3.0.39
+- Novo serviço por assinatura opcional: filmes, séries, busca, Continuar assistindo e retomada
+- Correção: o encerramento do Kodi podia demorar após o uso do servidor local
+
+3.0.38
+- Serviço por assinatura opcional: Continuar assistindo e retomada de filmes e episódios
+- Correção: a troca de vídeo podia apagar o progresso do título anterior
 
 O histórico completo está em changelog.txt.</news>
     </extension>

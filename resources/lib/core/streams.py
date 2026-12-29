@@ -1,11 +1,16 @@
 
+import re
 import time
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit
 
 from resources.lib.core import config, extra_epg, http_client, kodi
 from resources.lib.globo import playback
 
 WIDEVINE_KEY_SYSTEM = 'com.widevine.alpha'
+WIDEVINE_UUID = 'edef8ba9-79d6-4ace-a3c8-27dcd51d21ed'
+# Kinds of video of the settings, in the order of the options; HIGH takes the best without HDR
+HIGH, DOLBY_VISION, HDR10, HEVC, H264 = 'high', 'dolbyvision', 'hdr10', 'hevc', 'h264'
+VIDEO_FORMATS = {1: DOLBY_VISION, 2: HDR10, 3: HEVC, 4: H264}
 YOUTUBE_LIVE_BADGE = 'THUMBNAIL_OVERLAY_BADGE_STYLE_LIVE'
 
 
@@ -305,6 +310,56 @@ def play_custom_hls(
     kodi.resolve_url(item, succeeded=True)
 
 
+def has_hardware_widevine(studio):
+    """Whether the device protects the video in hardware (L1), which some services require for high definition."""
+    import xbmc
+    if not xbmc.getCondVisibility('System.Platform.Android'):
+        return False
+    try:
+        import xbmcdrm
+        session = xbmcdrm.CryptoSession(WIDEVINE_UUID, 'AES/CBC/NoPadding', 'HmacSHA256')
+        level = session.GetPropertyString('securityLevel')
+    except Exception as exc:
+        kodi.log(f'{studio}: Widevine level unknown: {type(exc).__name__}')
+        return False
+    kodi.log(f'{studio}: Widevine {level}')
+    return level.upper() == 'L1'
+
+
+def allows_protected_4k(studio):
+    """Whether the HDMI connection has HDCP 2.2, required for 4K and HDR; True when the device does not tell."""
+    try:
+        import xbmcdrm
+        session = xbmcdrm.CryptoSession(WIDEVINE_UUID, 'AES/CBC/NoPadding', 'HmacSHA256')
+        level = session.GetPropertyString('hdcpLevel') or ''
+    except Exception as exc:
+        kodi.log(f'{studio}: HDCP level unknown: {type(exc).__name__}')
+        return True
+    kodi.log(f"{studio}: HDCP level: {level or 'unknown'}")
+    if level.lower() == 'unprotected':
+        return False
+    version = re.search(r'HDCP-(\d+)(?:\.(\d+))?', level, re.IGNORECASE)
+    return not version or (int(version.group(1)), int(version.group(2) or 0)) >= (2, 2)
+
+
+def pick_video_format(studio, setting_id):
+    """Return (kind of video, whether 4K is allowed) from the setting of a service, the screen and the connection."""
+    import xbmc
+    screen = xbmc.getInfoLabel('System.SupportedHDRTypes')
+    chosen = VIDEO_FORMATS.get(kodi.setting_int(setting_id))
+    video = chosen or HIGH
+    if not chosen and kodi.setting_bool('enable_hdr', True) and 'HDR10' in screen:
+        # Kodi lists what the screen accepts; HDR on an ordinary screen has washed out colors
+        video = DOLBY_VISION if 'Dolby Vision' in screen else HDR10
+    kodi.log(f"{studio}: video format {video}, screen: {screen or 'no HDR'}")
+    if video in (DOLBY_VISION, HDR10, HEVC) and not allows_protected_4k(studio):
+        # The device would run the time without showing anything
+        if chosen:
+            kodi.notify(kodi.lang(35518), heading=studio, time_ms=8000)
+        return HIGH, False
+    return video, kodi.setting_bool('enable_4k', True)
+
+
 def is_widevine_ready(studio):
     """Check inputstream.adaptive and the Widevine CDM, offering to install what is missing."""
     if not kodi.is_inputstream_available():
@@ -325,16 +380,22 @@ def apply_widevine(item, license_url, encoded_headers):
     item.setProperty('inputstream.adaptive.license_key', f'{license_url}|{license_headers}|R{{SSM}}|')
 
 
-def play_widevine_dash(stream_url, license_url, title, studio, referer, origin):
-    """Play a live DASH channel protected by Widevine."""
+def play_widevine_dash(
+    stream_url, license_url, title, studio, referer, origin, license_headers=None, stream_params='', start=0
+):
+    """Play DASH video protected by Widevine; return whether it was handed to the player.
+
+    license_headers go only to the license server, and stream_params are added to the address of every video part.
+    start is the position, in seconds, where the video begins.
+    """
     headers = {'User-Agent': config.DEFAULT_USER_AGENT, 'Referer': referer, 'Origin': origin}
     error = probe_dash(stream_url, headers)
     if error:
         notify_channel_down(title, error)
-        return
+        return False
     if not is_widevine_ready(studio):
         kodi.resolve_url(kodi.create_list_item(title), succeeded=False)
-        return
+        return False
 
     item = kodi.create_list_item(
         label=title,
@@ -345,14 +406,19 @@ def play_widevine_dash(stream_url, license_url, title, studio, referer, origin):
     item.setPath(stream_url)
     item.setContentLookup(False)
     item.setMimeType('application/dash+xml')
-    encoded_headers = '&'.join(f'{name}={quote(value, safe="")}' for name, value in headers.items())
+    encoded_headers = urlencode(headers, quote_via=quote, safe='')
     item.setProperty('inputstream', 'inputstream.adaptive')
     item.setProperty('inputstream.adaptive.stream_headers', encoded_headers)
     item.setProperty('inputstream.adaptive.manifest_headers', encoded_headers)
+    if start:
+        item.setProperty('StartOffset', str(start))
+    if stream_params:
+        item.setProperty('inputstream.adaptive.stream_params', stream_params)
     playback.apply_fixed_quality(item)
-    apply_widevine(item, license_url, encoded_headers)
+    apply_widevine(item, license_url, urlencode({**headers, **(license_headers or {})}, quote_via=quote, safe=''))
     kodi.log(f'{studio}: playing Widevine DASH stream')
     kodi.resolve_url(item, succeeded=True)
+    return True
 
 
 def _extract_json_after_marker(text, marker):

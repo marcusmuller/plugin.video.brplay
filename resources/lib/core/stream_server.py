@@ -3,13 +3,14 @@
 Only the text of the playlists passes here; the player gets the video straight from the service.
 """
 
+import json
 import os
 import re
 import secrets
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, quote, urlsplit
+from urllib.parse import parse_qs, quote, urlencode, urlsplit
 
 import xbmcgui
 
@@ -20,6 +21,8 @@ ADDRESS_PROPERTY = 'brplay.stream_server'
 LIVE, FILM = 'live', 'film'
 PATH_RE = re.compile(r'/([\w-]+)/(live|film)/([0-9a-f]{24})/(master|media)\.m3u8')
 MANIFEST_RE = re.compile(r'/([\w-]+)/manifest/[0-9a-f]+\.mpd')
+APPLE_RE = re.compile(r'/([\w-]+)/apple/(master\.m3u8|media\.m3u8|init\.mp4|license)')
+MAX_BODY_BYTES = 256 * 1024
 MANIFEST_FILE = os.path.join(kodi.DATA_PATH, 'manifest.mpd')
 PLUTO_HEADERS = {
     'User-Agent': config.DEFAULT_USER_AGENT,
@@ -53,6 +56,17 @@ def publish_manifest(text):
     return f'{base}/manifest/{secrets.token_hex(4)}.mpd'
 
 
+def apple_urls(assets, key, **options):
+    """Return (playlist, license) addresses of an Apple TV video in the server, or ('', '') when it is not running."""
+    base = xbmcgui.Window(HOME_WINDOW).getProperty(ADDRESS_PROPERTY)
+    if not base:
+        return '', ''
+    playlist_query = urlencode({**options, 'k': key, 'u': assets['hlsUrl']}, quote_via=quote, safe='')
+    names = json.dumps(assets.get('fpsKeyServerQueryParameters') or {})
+    license_query = urlencode({'u': assets.get('fpsKeyServerUrl') or '', 'n': names}, quote_via=quote, safe='')
+    return f'{base}/apple/master.m3u8?{playlist_query}', f'{base}/apple/license?{license_query}'
+
+
 def _is_pluto(url):
     parts = urlsplit(url)
     host = parts.hostname or ''
@@ -68,7 +82,8 @@ class _Channel:
 
 class _Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
-    timeout = 30
+    # Kodi waits for the open connections when it closes, and gives up after five seconds
+    timeout = 3
 
     def log_message(self, *args):
         pass
@@ -76,7 +91,40 @@ class _Handler(BaseHTTPRequestHandler):
     def do_HEAD(self):
         self.do_GET()
 
+    def do_POST(self):
+        length = int(self.headers.get('Content-Length') or 0)
+        if not 0 < length <= MAX_BODY_BYTES or not self._answer_apple(self.rfile.read(length)):
+            self.close_connection = True
+            self.send_error(404)
+
+    def _answer_apple(self, body=b''):
+        """Answer a request about an Apple TV video; return False when it is about something else."""
+        parts = urlsplit(self.path)
+        match = APPLE_RE.fullmatch(parts.path)
+        if not match or match.group(1) != self.server.secret or (match.group(2) == 'license') != bool(body):
+            return False
+        from resources.lib.apple import stream
+        try:
+            kind, content = stream.answer(match.group(2), parse_qs(parts.query), f'{self.server.address}/apple', body)
+            status = 200
+        except Exception as exc:
+            kodi.log_warning(f'Apple TV: {match.group(2)} failed: {type(exc).__name__}: {exc}')
+            status, kind, content = 502, 'text/plain', b''
+        try:
+            self.send_response(status)
+            self.send_header('Content-Type', kind)
+            self.send_header('Content-Length', str(len(content)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            if self.command != 'HEAD':
+                self.wfile.write(content)
+        except OSError:
+            self.close_connection = True
+        return True
+
     def do_GET(self):
+        if self._answer_apple():
+            return
         try:
             text = self._answer()
         except Exception as exc:

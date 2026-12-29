@@ -266,8 +266,8 @@ def edit_id_of_show(show_id):
     return data['edit']['id']
 
 
-def playback(edit_id, max_height, hdr, secure):
-    """Ask for the manifest and license of a video, declaring what the device can decode."""
+def playback(edit_id, max_height, hdr_formats, hevc, secure):
+    """Ask for the manifest and license of a video, declaring what the device can decode and the screen can show."""
     def levels(low):
         return {
             'framerate': {'max': 60, 'min': 0},
@@ -276,7 +276,7 @@ def playback(edit_id, max_height, hdr, secure):
         }
 
     video = [{'codec': 'h264', 'levelConstraints': levels(48), 'maxLevel': '5.2', 'profiles': ['baseline', 'main', 'high']}]
-    if max_height > 1080 or hdr:
+    if hevc:
         video.append({'codec': 'h265', 'levelConstraints': levels(144), 'maxLevel': '5.1', 'profiles': ['main', 'main10']})
     return request(
         'POST',
@@ -292,7 +292,7 @@ def playback(edit_id, max_height, hdr, secure):
                             {'codec': 'eac3', 'profiles': ['atmos']},
                         ]
                     },
-                    'video': {'decoders': video, 'hdrFormats': ['hdr10', 'dolbyvision', 'hlg'] if hdr else []},
+                    'video': {'decoders': video, 'hdrFormats': list(hdr_formats)},
                 },
                 'contentProtection': {
                     'contentDecryptionModules': [

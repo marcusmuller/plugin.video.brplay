@@ -39,6 +39,9 @@ PLUTO = 'enable_pluto'
 # Pluto TV has almost 200 channels: a range of its own keeps the other numbers short and stable
 PLUTO_FIRST_NUMBER = 600
 RADIOS = 'enable_radios'
+CLARO = 'enable_claro'
+# After the others, so that connecting an account does not change their numbers
+CLARO_FIRST_NUMBER = 900
 
 
 def _to_entry(item):
@@ -76,6 +79,15 @@ def _get_pluto_entries():
         return []
 
 
+def _get_claro_entries():
+    from resources.lib.claro import live as claro_live
+    try:
+        return [_to_entry(item) for item in claro_live.get_tv_channels(hours=GUIDE_DAYS * 24)]
+    except Exception as exc:
+        kodi.log(f'TV mode: Claro tv+ channels unavailable: {type(exc).__name__}: {exc}')
+        return []
+
+
 def _collect(force):
     """Return the entries of every provider, keeping the previous ones when a provider fails.
 
@@ -96,6 +108,11 @@ def _collect(force):
         from resources.lib.radio import live as radio_live
         current[RADIOS] = [_to_entry(item) for item in radio_live.get_live_channels()]
 
+    if kodi.setting_bool(CLARO, False) and kodi.setting_bool('claro_tv_mode', True):
+        from resources.lib.claro import api as claro_api
+        if claro_api.is_signed_in():
+            current[CLARO] = _get_claro_entries()
+
     previous = cache.get(PREVIOUS_KEY, PREVIOUS_KEEP_SECONDS) or {}
     known_choices = cache.get(CHOICES_KEY, PREVIOUS_KEEP_SECONDS) or {}
     choices = tv_choices.read(kodi.setting)
@@ -114,7 +131,7 @@ def _collect(force):
     cache.set_value(PREVIOUS_KEY, current)
     cache.set_value(CHOICES_KEY, choices)
 
-    others = [entry for provider, entries in current.items() if provider not in ('globo', PLUTO, RADIOS) for entry in entries]
+    others = [entry for provider, entries in current.items() if provider not in ('globo', PLUTO, RADIOS, CLARO) for entry in entries]
     others.sort(key=lambda entry: channels.sort_key(entry['name']))
     entries = current['globo'] + others
     for number, entry in enumerate(entries, start=1):
@@ -123,8 +140,12 @@ def _collect(force):
     first_number = kodi.setting_int('pluto_tv_first_number', PLUTO_FIRST_NUMBER)
     for number, entry in enumerate(pluto, start=max(first_number, len(entries) + 1)):
         entry['number'] = number
+    claro = current.get(CLARO) or []
+    last_number = pluto[-1]['number'] if pluto else len(entries)
+    for number, entry in enumerate(claro, start=max(CLARO_FIRST_NUMBER, last_number + 1)):
+        entry['number'] = number
     # The radios keep their own numbers, which Kodi counts apart
-    return entries + pluto + (current.get(RADIOS) or [])
+    return entries + pluto + claro + (current.get(RADIOS) or [])
 
 
 def _m3u_attribute(value):

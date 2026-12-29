@@ -45,6 +45,7 @@ def render_items(items, content=None, category=None, sort_methods=None, cache_to
             play_params = {
                 'id': entry['id'],
                 'live': '1' if entry.get('live') else '0',
+                **(entry.get('play_params') or {}),
             }
             if entry.get('lat') and entry.get('lon'):
                 play_params['lat'] = entry['lat']
@@ -116,6 +117,10 @@ def render_root():
         entries.append(('pluto', 35212, 'live.png'))
     if kodi.setting_bool('enable_fast', False):
         entries.append(('fast', 35473, 'live.png'))
+    if kodi.setting_bool('enable_claro', False):
+        entries.append(('claro', 35483, 'live.png'))
+    if kodi.setting_bool('enable_apple', False):
+        entries.append(('apple', 35489, 'ondemand.png'))
     if kodi.setting_bool('enable_hbo', False):
         entries.append(('hbo', 35283, 'ondemand.png'))
     entries += [('search_all', 32010, 'search.png'), ('open_settings', 32005, 'tools.png')]

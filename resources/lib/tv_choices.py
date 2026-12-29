@@ -17,6 +17,7 @@ CHANNEL_SETTINGS = {
     'enable_gazeta': ('enable_gazeta',),
     'enable_cnn': ('enable_cnn',),
     'enable_others': ('enable_others',),
+    'enable_claro': ('enable_claro', 'claro_tv_mode'),
     'enable_radios': ('enable_radios', 'radio_tv_mode'),
     'enable_pluto': ('enable_pluto', 'pluto_tv_mode', 'pluto_order', 'pluto_tv_first_number', 'pluto_tv_single_group'),
 }

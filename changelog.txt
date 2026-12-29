@@ -1,3 +1,40 @@
+3.0.45
+- Serviços por assinatura opcionais: opções de formato de vídeo e de áudio também no segundo serviço
+- Correção: HDR só é pedido quando a tela é compatível, e 4K, quando a conexão HDMI permite
+
+3.0.44
+- Serviço por assinatura opcional: entrada na conta pelo celular, sem computador
+- Correção de segurança na página de entrada pela rede local
+
+3.0.43
+- Correção: em conexões HDMI sem HDCP 2.2, a opção de 4K do serviço por assinatura opcional ficava sem vídeo e sem som; agora usa HD
+
+3.0.42
+- Serviço por assinatura opcional: Dolby Vision e Dolby Atmos
+- Novas opções de formato de vídeo e de áudio
+- Melhoria: vídeo em HEVC e 1080p com menor consumo de internet
+
+3.0.41
+- Correção no Android: filmes e séries do serviço por assinatura opcional ficavam sem som e com interrupções
+
+3.0.40
+- Serviço por assinatura opcional: esportes com agenda, transmissões ao vivo, replays e resumos
+- Filmes comprados e alugados e canais extras da conta
+- Som 5.1 e, em dispositivos compatíveis, HDR e 4K
+- Correção: ocasionalmente um título podia abrir sem som
+
+3.0.39
+- Novo serviço por assinatura opcional: filmes, séries, busca, Continuar assistindo e retomada
+- Correção: o encerramento do Kodi podia demorar após o uso do servidor local
+
+3.0.38
+- Serviço por assinatura opcional: Continuar assistindo e retomada de filmes e episódios
+- Correção: a troca de vídeo podia apagar o progresso do título anterior
+
+3.0.37
+- Novo serviço por assinatura opcional, com entrada por código, guia de programação, modo TV, filmes e séries
+- Opção para mostrar somente o conteúdo incluído na conta
+
 3.0.36
 - Atualização do add-on
 

@@ -25,13 +25,21 @@ def _hbo(query):
     return catalog.search(query)
 
 
+def _apple(query):
+    from resources.lib.apple import vod
+    return vod.search(query)
+
+
 # Name, setting that turns it off, function and the action that opens its results
 CATALOGS = (
     ('Globoplay', '', _globo, 'search'),
     ('+SBT', 'enable_sbt', _sbt, 'sbt_search'),
     ('Pluto TV', 'enable_pluto', _pluto, 'pluto_search'),
     ('HBO Max', 'enable_hbo', _hbo, 'hbo_search'),
+    ('Apple TV', 'enable_apple', _apple, 'apple_search'),
 )
+# These need an account and start turned off
+OPTIONAL = ('enable_hbo', 'enable_apple')
 
 
 def _has_results(search, name, query):
@@ -44,7 +52,7 @@ def _has_results(search, name, query):
 
 def search_all(query):
     """Return one folder for each catalog that found something."""
-    catalogs = [entry for entry in CATALOGS if not entry[1] or kodi.setting_bool(entry[1], entry[1] != 'enable_hbo')]
+    catalogs = [entry for entry in CATALOGS if not entry[1] or kodi.setting_bool(entry[1], entry[1] not in OPTIONAL)]
     with ThreadPoolExecutor(max_workers=len(catalogs)) as executor:
         found = list(executor.map(lambda entry: _has_results(entry[2], entry[0], query), catalogs))
     return [

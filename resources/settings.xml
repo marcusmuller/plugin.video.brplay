@@ -74,6 +74,135 @@
                     <control type="button" format="action"/>
                 </setting>
             </group>
+            <group id="claro_account" label="35483">
+                <setting id="action_claro_sign_in" type="action" label="35243" help="">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.brplay/?action=claro_sign_in)</data>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_claro">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="button" format="action"/>
+                </setting>
+                <setting id="claro_only_plan" type="boolean" label="35484" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_claro">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="action_claro_sign_out" type="action" label="35244" help="">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.brplay/?action=claro_sign_out)</data>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_claro">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="button" format="action"/>
+                </setting>
+            </group>
+            <group id="apple_account" label="35489">
+                <setting id="action_apple_sign_in" type="action" label="35490" help="">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.brplay/?action=apple_sign_in)</data>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_apple">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="button" format="action"/>
+                </setting>
+                <setting id="apple_only_plan" type="boolean" label="35484" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_apple">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="apple_hd" type="boolean" label="35495" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_apple">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="apple_video" type="integer" label="35509" help="">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <options>
+                            <option label="35510">0</option>
+                            <option label="35511">1</option>
+                            <option label="35512">2</option>
+                            <option label="35513">3</option>
+                            <option label="35514">4</option>
+                        </options>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_apple">true</condition>
+                                <condition operator="is" setting="apple_hd">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="spinner" format="string"/>
+                </setting>
+                <setting id="apple_audio" type="integer" label="35501" help="">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <options>
+                            <option label="35515">0</option>
+                            <option label="35516">1</option>
+                            <option label="35517">2</option>
+                        </options>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_apple">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="spinner" format="string"/>
+                </setting>
+                <setting id="action_apple_sign_out" type="action" label="35244" help="">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.brplay/?action=apple_sign_out)</data>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_apple">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="button" format="action"/>
+                </setting>
+            </group>
             <group id="other_accounts" label="35246">
                 <setting id="action_other_sign_ins" type="action" label="35240" help="">
                     <level>0</level>
@@ -106,9 +235,19 @@
                     <default>true</default>
                     <control type="toggle"/>
                 </setting>
+                <setting id="enable_apple" type="boolean" label="35489" help="">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="enable_band" type="boolean" label="35058" help="">
                     <level>0</level>
                     <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="enable_claro" type="boolean" label="35483" help="">
+                    <level>0</level>
+                    <default>false</default>
                     <control type="toggle"/>
                 </setting>
                 <setting id="enable_cnn" type="boolean" label="35064" help="">
@@ -485,6 +624,18 @@
                     </dependencies>
                     <control type="toggle"/>
                 </setting>
+                <setting id="claro_tv_mode" type="boolean" label="35486" help="">
+                    <level>0</level>
+                    <default>true</default>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_claro">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="toggle"/>
+                </setting>
                 <setting id="pluto_tv_mode" type="boolean" label="35219" help="">
                     <level>0</level>
                     <default>true</default>
@@ -579,6 +730,47 @@
                         </dependency>
                     </dependencies>
                     <control type="toggle"/>
+                </setting>
+                <setting id="hbo_video_format" type="integer" label="35509" help="">
+                    <level>0</level>
+                    <default>0</default>
+                    <constraints>
+                        <options>
+                            <option label="35510">0</option>
+                            <option label="35511">1</option>
+                            <option label="35512">2</option>
+                            <option label="35513">3</option>
+                            <option label="35514">4</option>
+                        </options>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_hbo">true</condition>
+                                <condition operator="is" setting="hbo_basic_quality">false</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="spinner" format="string"/>
+                </setting>
+                <setting id="hbo_audio" type="integer" label="35501" help="">
+                    <level>0</level>
+                    <default>1</default>
+                    <constraints>
+                        <options>
+                            <option label="35515">0</option>
+                            <option label="35516">1</option>
+                            <option label="35517">2</option>
+                        </options>
+                    </constraints>
+                    <dependencies>
+                        <dependency type="visible">
+                            <and>
+                                <condition operator="is" setting="enable_hbo">true</condition>
+                            </and>
+                        </dependency>
+                    </dependencies>
+                    <control type="spinner" format="string"/>
                 </setting>
             </group>
             <group id="history" label="35259">

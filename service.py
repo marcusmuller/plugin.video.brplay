@@ -2,11 +2,14 @@
 
 import json
 import re
+import threading
 import time
 
 import xbmc
 import xbmcaddon
 from resources.lib import tv_choices
+from resources.lib.apple import progress
+from resources.lib.claro import screens
 from resources.lib.core import kodi, stream_server
 
 ADDON_ID = 'plugin.video.brplay'
@@ -26,6 +29,12 @@ PLUTO_LIVE_RE = re.compile(
 REOPEN_DELAYS = (0, 0, 5, 15, 30, 60, 60)
 # A channel that stayed on air this long starts again from the first wait
 STEADY_SECONDS = 180
+APPLE_ADDRESS = '/apple/master.m3u8'
+# How often the position is kept while the video plays
+APPLE_SAVE_SECONDS = 30
+CLARO_ADDRESS = '.clarocdn.com.br/'
+# The interval of the Claro tv+ website; the service gives a screen up after four minutes
+CLARO_KEEP_SECONDS = 90
 NOADS_INTERVAL_SECONDS = 6 * 3600
 NOADS_START_DELAY_SECONDS = 90
 
@@ -106,6 +115,118 @@ class PlutoPlayer(xbmc.Player):
         xbmc.executeJSONRPC(json.dumps(request))
 
 
+class ClaroPlayer(xbmc.Player):
+    """Keep the Claro tv+ screen while its video is open and give it back when it closes."""
+
+    def __init__(self):
+        super().__init__()
+        self.screen = None
+        self.position = self.duration = 0
+        self.next_keep = 0
+
+    def onPlayBackStarted(self):
+        try:
+            is_claro = CLARO_ADDRESS in self.getPlayingFile()
+        except RuntimeError:
+            is_claro = False
+        screen = screens.current() if is_claro else None
+        if self.screen and (not screen or self.screen['cookies'] != screen['cookies']):
+            self._release()
+        if screen and not self.screen:
+            self.position = self.duration = 0
+            self.next_keep = time.monotonic() + CLARO_KEEP_SECONDS
+        self.screen = screen
+
+    onAVStarted = onPlayBackStarted
+
+    def onPlayBackStopped(self):
+        self._release()
+
+    onPlayBackEnded = onPlayBackError = onPlayBackStopped
+
+    def _release(self, wait=False):
+        screen, self.screen = self.screen, None
+        if not screen:
+            return
+        # In another thread, because Kodi waits for these callbacks
+        thread = threading.Thread(target=screens.release, args=(screen, self.position, self.duration), daemon=True)
+        thread.start()
+        if wait:
+            thread.join(3)
+
+    def update(self):
+        """Called by the service loop."""
+        screen = self.screen
+        if not screen:
+            return
+        if screen['kind'] == screens.VOD:
+            try:
+                self.position, self.duration = self.getTime(), self.getTotalTime()
+            except RuntimeError:
+                return
+        if time.monotonic() >= self.next_keep:
+            self.next_keep = time.monotonic() + CLARO_KEEP_SECONDS
+            threading.Thread(target=screens.keep, args=(screen, self.position), daemon=True).start()
+
+    def close(self):
+        self._release(wait=True)
+
+
+class ApplePlayer(xbmc.Player):
+    """Keep the position of the Apple TV videos."""
+
+    def __init__(self):
+        super().__init__()
+        self.item = None
+        self.position = self.duration = 0
+        self.next_save = 0
+
+    def onPlayBackStarted(self):
+        try:
+            address = self.getPlayingFile()
+        except RuntimeError:
+            address = ''
+        item = progress.get_playing(address) if APPLE_ADDRESS in address else None
+        if self.item and item != self.item:
+            self._save()
+        if item != self.item:
+            self.position = self.duration = 0
+            self.next_save = time.monotonic() + APPLE_SAVE_SECONDS
+        self.item = item
+
+    onAVStarted = onPlayBackStarted
+
+    def onPlayBackStopped(self):
+        self._save()
+        self.item = None
+
+    onPlayBackError = onPlayBackStopped
+
+    def onPlayBackEnded(self):
+        # A failure in the middle also ends the video
+        self._save()
+        self.item = None
+
+    def _save(self):
+        if self.item:
+            progress.save(self.item, self.position, self.duration)
+
+    def update(self):
+        """Called by the service loop."""
+        if not self.item:
+            return
+        try:
+            position, duration = self.getTime(), self.getTotalTime()
+        except RuntimeError:
+            return
+        # Right after a jump the player may give a time outside the video
+        if 0 <= position <= duration:
+            self.position, self.duration = position, duration
+        if time.monotonic() >= self.next_save:
+            self.next_save = time.monotonic() + APPLE_SAVE_SECONDS
+            self._save()
+
+
 def _read_choices():
     return tv_choices.read(xbmcaddon.Addon(ADDON_ID).getSetting)
 
@@ -118,6 +239,8 @@ def run():
         kodi.log_warning(f'Local server not started: {exc}')
         server = None
     player = PlutoPlayer()
+    claro = ClaroPlayer()
+    apple = ApplePlayer()
     choices = _read_choices()
     next_update = time.monotonic() + START_DELAY_SECONDS
     next_login = time.monotonic() + LOGIN_START_DELAY_SECONDS
@@ -125,6 +248,8 @@ def run():
     while not monitor.waitForAbort(CHECK_SECONDS):
         if player.pending:
             player.reopen()
+        claro.update()
+        apple.update()
         if monitor.settings_changed:
             monitor.settings_changed = False
             # The add-on also saves its own settings (sessions, tokens); only the channel choices matter
@@ -145,6 +270,8 @@ def run():
         next_update = time.monotonic() + INTERVAL_SECONDS
         if xbmcaddon.Addon(ADDON_ID).getSetting('tv_mode') == 'true':
             xbmc.executebuiltin(f'RunPlugin(plugin://{ADDON_ID}/?action=tv_export)')
+    claro.close()
+    apple.onPlayBackStopped()
     if server:
         stream_server.stop(server)
 
